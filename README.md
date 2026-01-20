@@ -10,6 +10,46 @@ A **reference GitHub project** that combines:
 
 This project is intentionally **simple but real**: ingest a few documents, build a vector index + a small knowledge graph, then answer questions using both.
 
+## Multi-agent orchestration pattern (AutoGen “team”)
+
+4–5 agents with tight responsibilities:
+
+Planner: decides plan, which tools to call, which agents to involve
+
+Researcher: does RAG search + produces evidence summary
+
+Graph Analyst: queries Neo4j, resolves entities, finds relationships
+
+Writer: produces final answer + structure (ADR, summary, etc.)
+
+Critic: checks hallucinations, demands citations/evidence, flags gaps
+
+## Flow:
+
+1. Planner creates a task plan
+2. Researcher + Graph Analyst run in parallel (conceptually)
+3. Writer drafts
+4. Critic reviews
+5. Writer revises
+6. Save durable learnings to mem0
+
+
+## Functions:
+
+```bash
+rag_search(query, k=6) → returns top chunks + metadata
+
+graph_query(cypher, params) → runs Cypher, returns records
+
+graph_expand(entities) → fetches neighbors + key relationships
+
+save_memory(user_id, text, tags) → writes to mem0
+
+get_memory(user_id, query) → retrieves from mem0
+
+ingest_document(path_or_url) → runs ingestion pipeline
+```
+
 ---
 
 ## Quickstart
