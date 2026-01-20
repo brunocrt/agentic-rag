@@ -1,0 +1,5 @@
+Vendor Inventory (draft)
+- FIS Horizon: core banking
+- Fiserv: cards management
+- Okta: authentication/authorization
+- Neo4j: knowledge graph database (for architecture knowledge base)
